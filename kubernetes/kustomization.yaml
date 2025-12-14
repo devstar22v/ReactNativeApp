@@ -1,0 +1,43 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: rndev
+
+secretGenerator:
+- envs:
+  - .secrets
+  name: rndev-secrets
+
+configMapGenerator:
+  - envs:
+    - .env
+    name: rndev-configuration
+
+resources:
+- namespace.yaml
+- web-deployment.yaml
+- web-service.yaml
+- chrome-deployment.yaml
+- chrome-service.yaml
+- meilisearch-deployment.yaml
+- meilisearch-service.yaml
+- meilisearch-pvc.yaml
+- data-pvc.yaml
+
+replacements:
+- source:
+    fieldPath: data.rndev_VERSION
+    kind: ConfigMap
+    name: rndev-configuration
+    version: v1
+  targets:
+  - fieldPaths:
+    - spec.template.spec.containers.0.image
+    options:
+      delimiter: ':'
+      index: 1
+    select:
+      group: apps
+      kind: Deployment
+      name: web
+      version: v1

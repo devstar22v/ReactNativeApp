@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "@rndev/shared-react",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@rndev/shared": "workspace:^0.1.0",
+    "@rndev/trpc": "workspace:^0.1.0",
+    "@tanstack/react-query": "5.90.2",
+    "@trpc/client": "^11.4.3",
+    "superjson": "^2.2.1"
+  },
+  "devDependencies": {
+    "@rndev/prettier-config": "workspace:^0.1.0",
+    "@rndev/tsconfig": "workspace:^0.1.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-native": "0.79.5"
+  },
+  "peerDependenciesMeta": {
+    "react-native": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "format": "prettier . --cache --ignore-path ../../.prettierignore --check",
+    "format:fix": "prettier . --cache --write --ignore-path ../../.prettierignore",
+    "lint": "oxlint .",
+    "lint:fix": "oxlint . --fix"
+  },
+  "prettier": "@rndev/prettier-config"
+}

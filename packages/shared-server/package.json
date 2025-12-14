@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "@rndev/shared-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@rndev/db": "workspace:^0.1.0",
+    "@rndev/plugins": "workspace:^0.1.0",
+    "@rndev/shared": "workspace:^0.1.0"
+  },
+  "devDependencies": {
+    "@rndev/prettier-config": "workspace:^0.1.0",
+    "@rndev/tsconfig": "workspace:^0.1.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "format": "prettier . --cache --ignore-path ../../.prettierignore --check",
+    "format:fix": "prettier . --cache --write --ignore-path ../../.prettierignore",
+    "lint": "oxlint .",
+    "lint:fix": "oxlint . --fix",
+    "test": "vitest"
+  },
+  "main": "index.ts",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "prettier": "@rndev/prettier-config"
+}

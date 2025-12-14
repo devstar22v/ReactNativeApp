@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "@rndev/cli",
+  "version": "0.29.1",
+  "description": "Command Line Interface (CLI) for rndev",
+  "license": "GNU Affero General Public License version 3",
+  "type": "module",
+  "keywords": [
+    "hoarder",
+    "rndev",
+    "cli"
+  ],
+  "exports": "./dist/index.mjs",
+  "bin": {
+    "rndev": "dist/index.mjs"
+  },
+  "devDependencies": {
+    "@commander-js/extra-typings": "^12.0.1",
+    "@rndev/prettier-config": "workspace:^0.1.0",
+    "@rndev/shared": "workspace:^0.1.0",
+    "@rndev/trpc": "workspace:^0.1.0",
+    "@rndev/tsconfig": "workspace:^0.1.0",
+    "@trpc/client": "^11.4.3",
+    "@trpc/server": "^11.4.3",
+    "@tsconfig/node22": "^22.0.0",
+    "chalk": "^5.3.0",
+    "commander": "^12.0.0",
+    "superjson": "^2.2.1",
+    "table": "^6.8.2",
+    "tsx": "^4.8.1",
+    "vite": "^7.0.6",
+    "vite-tsconfig-paths": "^4.3.1"
+  },
+  "scripts": {
+    "build": "vite build && chmod +x dist/index.mjs",
+    "run": "tsx src/index.ts",
+    "lint": "oxlint .",
+    "lint:fix": "oxlint . --fix",
+    "format": "prettier . --cache --ignore-path ../../.prettierignore --check",
+    "format:fix": "prettier . --cache --write --ignore-path ../../.prettierignore",
+    "typecheck": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rndev-app/rndev.git",
+    "directory": "apps/cli"
+  },
+  "prettier": "@rndev/prettier-config"
+}

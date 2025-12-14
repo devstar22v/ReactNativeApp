@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "@rndev/mcp",
+  "version": "0.29.0",
+  "description": "MCP server for rndev",
+  "license": "GNU Affero General Public License version 3",
+  "type": "module",
+  "keywords": [
+    "hoarder",
+    "rndev",
+    "mcp"
+  ],
+  "bin": {
+    "rndev-mcp": "dist/index.js"
+  },
+  "devDependencies": {
+    "@rndev/prettier-config": "workspace:^0.1.0",
+    "@rndev/tsconfig": "workspace:^0.1.0",
+    "@tsconfig/node22": "^22.0.0",
+    "@types/turndown": "^5.0.5",
+    "shx": "^0.4.0",
+    "tsx": "^4.8.1",
+    "vite": "^7.0.6"
+  },
+  "scripts": {
+    "build": "vite build && shx chmod +x dist/index.js",
+    "run": "tsx src/index.ts",
+    "lint": "oxlint .",
+    "lint:fix": "oxlint . --fix",
+    "format": "prettier . --cache --ignore-path ../../.prettierignore --check",
+    "format:fix": "prettier . --cache --write --ignore-path ../../.prettierignore",
+    "typecheck": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rndev-app/rndev.git",
+    "directory": "apps/mcp"
+  },
+  "prettier": "@rndev/prettier-config",
+  "dependencies": {
+    "@rndev/sdk": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.9.0",
+    "turndown": "^7.2.0",
+    "zod": "^3.24.2"
+  }
+}
